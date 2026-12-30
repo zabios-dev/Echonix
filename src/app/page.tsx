@@ -12,6 +12,7 @@ const Gallery = dynamic(() => import('../components/Gallery'))
 const Testimonials = dynamic(() => import('../components/Testimonials'))
 const FAQ = dynamic(() => import('../components/FAQ'))
 const AreasWeServe = dynamic(() => import('../components/AreasWeServe'))
+const FinalCTA = dynamic(() => import('../components/FinalCTA'))
 const Footer = dynamic(() => import('../components/Footer'))
 const FloatingWhatsApp = dynamic(() => import('../components/FloatingWhatsApp'))
 
@@ -59,6 +60,8 @@ export default function HomePage() {
         </SectionReveal>
 
         <AreasWeServe />
+
+        <FinalCTA />
       </main>
       <Footer />
       <FloatingWhatsApp />

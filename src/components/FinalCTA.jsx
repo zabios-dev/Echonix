@@ -7,16 +7,34 @@ import { viewportOnce } from '../hooks/animations'
 export default function FinalCTA() {
   const [formData, setFormData] = useState({ name: '', phone: '' })
   const [submitted, setSubmitted] = useState(false)
+  const [error, setError] = useState('')
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (formData.name && formData.phone) {
-      setSubmitted(true)
-      // Fire GA4 quote_form_submit (picked up by ConversionTracker)
-      document.dispatchEvent(new CustomEvent('echonix:quote_submitted'))
-      const msg = `Hi Echonix, I would like to get a free quote. Name: ${formData.name}, Phone: ${formData.phone}`
-      window.open(`https://wa.me/919539220888?text=${encodeURIComponent(msg)}`, '_blank')
+    if (submitted) return
+
+    const trimmedName = formData.name.trim()
+    const digitsOnly = formData.phone.replace(/\D/g, '')
+    const normalizedPhone =
+      digitsOnly.length === 12 && digitsOnly.startsWith('91')
+        ? digitsOnly.slice(2)
+        : digitsOnly
+
+    if (!trimmedName) {
+      setError('Please enter your name.')
+      return
     }
+    if (!/^[0-9]{10}$/.test(normalizedPhone)) {
+      setError('Please enter a valid 10-digit phone number.')
+      return
+    }
+
+    setError('')
+    setSubmitted(true)
+    // Fire GA4 quote_form_submit (picked up by ConversionTracker)
+    document.dispatchEvent(new CustomEvent('echonix:quote_submitted'))
+    const msg = `Hi Echonix, I would like to get a free quote. Name: ${trimmedName}, Phone: ${normalizedPhone}`
+    window.open(`https://wa.me/919539220888?text=${encodeURIComponent(msg)}`, '_blank')
   }
 
   return (
@@ -122,7 +140,10 @@ export default function FinalCTA() {
                         required
                         aria-required="true"
                         value={formData.name}
-                        onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
+                        onChange={(e) => {
+                          if (error) setError('')
+                          setFormData((p) => ({ ...p, name: e.target.value }))
+                        }}
                       />
                     </div>
                     <div className="form-group">
@@ -136,9 +157,17 @@ export default function FinalCTA() {
                         aria-required="true"
                         pattern="[0-9]{10}"
                         value={formData.phone}
-                        onChange={(e) => setFormData((p) => ({ ...p, phone: e.target.value }))}
+                        onChange={(e) => {
+                          if (error) setError('')
+                          setFormData((p) => ({ ...p, phone: e.target.value }))
+                        }}
                       />
                     </div>
+                    {error && (
+                      <p role="alert" style={{ color: '#FCA5A5', fontSize: 13, margin: '4px 0 10px' }}>
+                        {error}
+                      </p>
+                    )}
                     <button type="submit" className="cta-submit-btn" id="cta-submit-btn">
                       <span>Get Free Quote</span>
                       <span className="btn-arrow" aria-hidden="true">→</span>
