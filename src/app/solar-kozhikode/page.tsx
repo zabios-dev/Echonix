@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     title: 'Solar Panel Installation in Kozhikode | Echonix Technology',
     description:
       'Professional solar installation in Kozhikode. MNRE empanelled, KSEB approved. Up to ₹78,000 government subsidy.',
-    url: 'https://echonix.in/solar-kozhikode',
+    url: 'https://www.echonix.in/solar-kozhikode',
     siteName: 'Echonix Technology',
     locale: 'en_IN',
     type: 'website',
   },
   alternates: {
-    canonical: 'https://echonix.in/solar-kozhikode',
+    canonical: 'https://www.echonix.in/solar-kozhikode',
   },
 }
 

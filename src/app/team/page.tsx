@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'Our Team',
   description:
     'Meet the expert team at Echonix Technology — the engineers, project managers, and installation specialists behind Kerala\'s top solar installations.',
+  alternates: {
+    canonical: '/team',
+  },
 }
 
 export default function TeamRoute() {

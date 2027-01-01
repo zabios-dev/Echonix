@@ -341,6 +341,7 @@ export default function ServicesPage() {
                     return (
                       <button
                         key={service.id}
+                        id={service.id}
                         type="button"
                         className={`services-selector__item ${
                           isActive ? 'is-active' : ''

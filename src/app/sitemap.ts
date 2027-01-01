@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next'
+import blogs from '../data/blogs'
 
 const BASE_URL = 'https://www.echonix.in'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+  const staticPages: MetadataRoute.Sitemap = [
     // Homepage
     {
       url: `${BASE_URL}/`,
@@ -62,4 +63,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
   ]
+
+  const blogPages: MetadataRoute.Sitemap = blogs.map((blog) => {
+    const parsedDate = new Date(blog.date)
+    return {
+      url: `${BASE_URL}/blog/${blog.id}`,
+      lastModified: Number.isNaN(parsedDate.getTime()) ? new Date() : parsedDate,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    }
+  })
+
+  return [...staticPages, ...blogPages]
 }

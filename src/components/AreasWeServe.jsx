@@ -15,6 +15,11 @@ const locations = [
     description: 'Monsoon-ready solar solutions with complete KSEB support in Kozhikode.',
     href: '/solar-kozhikode',
   },
+  {
+    title: 'Solar Installation in Palakkad',
+    description: 'High-yield solar systems built for Palakkad homes, farms, and businesses.',
+    href: '/solar-palakkad',
+  },
 ]
 
 export default function AreasWeServe() {

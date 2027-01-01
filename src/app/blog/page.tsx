@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'News & Articles — Solar Installation Advice',
   description:
     'Stay updated with Echonix Technology solar guides, news, and subsidy announcements. Learn how to maintain your solar panels and reduce energy bills in Kerala.',
+  alternates: {
+    canonical: '/blog',
+  },
 }
 
 export default function BlogRoute() {

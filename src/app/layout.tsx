@@ -32,9 +32,6 @@ export const metadata: Metadata = {
     type: 'website',
   },
   metadataBase: new URL('https://www.echonix.in'),
-  alternates: {
-    canonical: '/',
-  },
   verification: {
     google: 'y0DGWeL2Ij-4IoHp4WgdBKg546tY3spR2kdA5qqC2uU',
   },
@@ -45,19 +42,19 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'LocalBusiness',
-      '@id': 'https://echonix.in/#organization',
+      '@id': 'https://www.echonix.in/#organization',
       name: 'Echonix Technology Pvt. Ltd.',
-      url: 'https://echonix.in',
-      logo: 'https://echonix.in/logo.png',
-      image: 'https://echonix.in/about-team.png',
+      url: 'https://www.echonix.in',
+      logo: 'https://www.echonix.in/logo.png',
+      image: 'https://www.echonix.in/about-team.png',
       telephone: '+919539220888',
       email: 'info@echonix.in',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: '31/63F, Police Lane, Tirur',
+        streetAddress: 'Tirur Rd, near OLD VISWAS THEATER, North BP Angadi, Tirur',
         addressLocality: 'Malappuram',
         addressRegion: 'Kerala',
-        postalCode: '676101',
+        postalCode: '676102',
         addressCountry: 'IN',
       },
       geo: {
@@ -76,7 +73,7 @@ const jsonLd = {
       serviceType: 'Solar Panel Installation',
       provider: {
         '@type': 'LocalBusiness',
-        '@id': 'https://echonix.in/#organization',
+        '@id': 'https://www.echonix.in/#organization',
       },
       areaServed: {
         '@type': 'State',

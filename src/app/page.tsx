@@ -21,6 +21,9 @@ export const metadata: Metadata = {
   title: 'Solar Panel Installation in Kerala | Echonix Technology',
   description:
     'Professional solar installation across Kerala. Up to ₹78,000 government subsidy. MNRE empanelled EPC company. Free site survey. Call +91 9539 22 08 88',
+  alternates: {
+    canonical: '/',
+  },
 }
 
 export default function HomePage() {

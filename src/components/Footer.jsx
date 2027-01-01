@@ -1,25 +1,21 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 
 export default function Footer() {
-  const pathname = usePathname()
-  const isHomePage = pathname === '/'
-
   const companyLinks = [
     { label: 'Home', to: '/' },
-    { label: 'About Us', href: isHomePage ? '#about' : '/#about' },
-    { label: 'Our Team', href: isHomePage ? '#about' : '/#about' },
+    { label: 'About Us', to: '/about' },
+    { label: 'Our Team', to: '/team' },
     { label: 'Projects', to: '/projects' },
-    { label: 'News', href: isHomePage ? '#why-solar' : '/#why-solar' },
+    { label: 'News', to: '/blog' },
   ]
 
   const serviceLinks = [
-    { label: 'On-Grid Solar', href: isHomePage ? '#services' : '/#services' },
-    { label: 'Off-Grid Solar', href: isHomePage ? '#services' : '/#services' },
-    { label: 'Hybrid Solar', href: isHomePage ? '#services' : '/#services' },
-    { label: 'Home Inverters & Batteries', href: isHomePage ? '#services' : '/#services' },
+    { label: 'On-Grid Solar', to: '/services#on-grid' },
+    { label: 'Off-Grid Solar', to: '/services#off-grid' },
+    { label: 'Hybrid Solar', to: '/services#hybrid' },
+    { label: 'Home Inverters & Batteries', to: '/services#inverters' },
   ]
 
   const phoneLinks = [
@@ -100,7 +96,15 @@ export default function Footer() {
   const renderFooterLink = (link) => {
     if (link.to) {
       return (
-        <Link href={link.to} onClick={() => window.scrollTo({ top: 0 })} className="footer__link">
+        <Link
+          href={link.to}
+          onClick={() => {
+            if (!link.to.includes('#')) {
+              window.scrollTo({ top: 0 })
+            }
+          }}
+          className="footer__link"
+        >
           {link.label}
         </Link>
       )

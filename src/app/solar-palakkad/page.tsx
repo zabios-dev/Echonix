@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     title: 'Solar Panel Installation in Palakkad | Echonix Technology',
     description:
       'Professional solar installation in Palakkad. MNRE empanelled, KSEB approved. Up to ₹78,000 government subsidy.',
-    url: 'https://echonix.in/solar-palakkad',
+    url: 'https://www.echonix.in/solar-palakkad',
     siteName: 'Echonix Technology',
     locale: 'en_IN',
     type: 'website',
   },
   alternates: {
-    canonical: 'https://echonix.in/solar-palakkad',
+    canonical: 'https://www.echonix.in/solar-palakkad',
   },
 }
 

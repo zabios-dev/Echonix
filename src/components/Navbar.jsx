@@ -17,6 +17,7 @@ const services = [
 const locations = [
   { label: 'Malappuram', href: '/solar-malappuram' },
   { label: 'Kozhikode', href: '/solar-kozhikode' },
+  { label: 'Palakkad', href: '/solar-palakkad' },
 ]
 
 // Desktop dropdown variants

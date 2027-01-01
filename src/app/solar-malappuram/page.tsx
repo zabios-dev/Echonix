@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     title: 'Solar Panel Installation in Malappuram | Echonix Technology',
     description:
       'Professional solar installation in Malappuram. MNRE empanelled, KSEB approved. Up to ₹78,000 government subsidy.',
-    url: 'https://echonix.in/solar-malappuram',
+    url: 'https://www.echonix.in/solar-malappuram',
     siteName: 'Echonix Technology',
     locale: 'en_IN',
     type: 'website',
   },
   alternates: {
-    canonical: 'https://echonix.in/solar-malappuram',
+    canonical: 'https://www.echonix.in/solar-malappuram',
   },
 }
 
