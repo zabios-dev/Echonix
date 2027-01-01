@@ -129,13 +129,10 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.header
+      <header
         className={`navbar ${isSolid ? 'navbar--solid' : 'navbar--transparent'}`}
         id="navbar"
         role="banner"
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
       >
         <div className="navbar__inner">
           {/* Logo */}
@@ -152,7 +149,7 @@ export default function Navbar() {
                 alt="Echonix Technology Logo"
                 width={180}
                 height={75}
-                priority
+                loading="eager"
                 style={{ height: '76px', width: 'auto', display: 'block' }}
               />
             </div>
@@ -164,7 +161,7 @@ export default function Navbar() {
                 width={90}
                 height={48}
                 className="mah-logo-img"
-                priority
+                loading="eager"
                 style={{ height: 'auto', width: 'auto', display: 'block' }}
               />
             </div>
@@ -294,7 +291,7 @@ export default function Navbar() {
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       {/* ── Mobile Full-Screen Overlay ── */}
       <AnimatePresence>

@@ -186,6 +186,7 @@ export default function Services() {
                     fill
                     sizes="(max-width: 1024px) 100vw, 55vw"
                     className="object-cover"
+                    loading="lazy"
                   />
                 </motion.div>
               </AnimatePresence>

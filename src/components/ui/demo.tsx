@@ -1,50 +1,98 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
-import { motion } from 'framer-motion'
+import { preload } from 'react-dom'
+import { getImageProps } from 'next/image'
+
+const COMMON_HERO_ALT = 'Echonix Solar Energy Installation Kerala'
 
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null)
-  const [loaded, setLoaded] = useState(false)
-  const [isMobile, setIsMobile] = useState(false)
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false)
+  const [videoReady, setVideoReady] = useState(false)
+
+  // Responsive art direction: serve lightweight portrait crop on mobile,
+  // full widescreen image on desktop — both optimized through Next.js Image (AVIF/WebP).
+  const {
+    props: { srcSet: mobileSrcSet, src: mobileSrc },
+  } = getImageProps({
+    alt: COMMON_HERO_ALT,
+    src: '/hero-mobile-portrait.webp',
+    width: 474,
+    height: 632,
+    quality: 65,
+    sizes: '100vw',
+  })
+
+  const {
+    props: { srcSet: desktopSrcSet, ...desktopImgProps },
+  } = getImageProps({
+    alt: COMMON_HERO_ALT,
+    src: '/image.webp',
+    width: 1119,
+    height: 632,
+    quality: 75,
+    sizes: '100vw',
+    fetchPriority: 'high',
+    loading: 'eager',
+    decoding: 'sync',
+  })
 
   useEffect(() => {
-    const mobile = window.innerWidth < 768
-    setIsMobile(mobile)
-
-    // Only autoplay on desktop to avoid blocking network / battery on mobile
-    if (!mobile) {
-      const v = videoRef.current
-      if (!v) return
-      v.play().catch(() => { })
+    const isDesktop = window.innerWidth >= 768
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    // Only mount & load the 38MB background video on desktop after hydration
+    // so mobile SSR HTML never triggers a video network request.
+    if (isDesktop && !conn?.saveData) {
+      setShouldLoadVideo(true)
     }
   }, [])
+
+  useEffect(() => {
+    if (!shouldLoadVideo) return
+    const v = videoRef.current
+    if (!v) return
+    v.play().catch(() => { })
+  }, [shouldLoadVideo])
+
+  // Hoist responsive LCP hero preloads directly into <head>
+  preload(mobileSrc, {
+    as: 'image',
+    imageSrcSet: mobileSrcSet,
+    imageSizes: '100vw',
+    media: '(max-width: 767px)',
+    fetchPriority: 'high',
+  })
+  preload(desktopImgProps.src, {
+    as: 'image',
+    imageSrcSet: desktopSrcSet,
+    imageSizes: '100vw',
+    media: '(min-width: 768px)',
+    fetchPriority: 'high',
+  })
 
   return (
     <section className="hero2" aria-label="Hero">
       {/* ── Video / Poster Background ── */}
       <div className="hero2__bg">
-        {/* Next.js LCP Hero Image — priority & fetchPriority="high" */}
+        {/* LCP Hero Image — visible immediately in SSR HTML */}
         <div
           className="hero2__poster"
-          style={{ opacity: !isMobile && loaded ? 0 : 1 }}
-          aria-hidden="true"
+          style={{ opacity: videoReady ? 0 : 1 }}
         >
-          <Image
-            src="/image.webp"
-            alt="Echonix Solar Energy Installation Kerala"
-            fill
-            priority
-            fetchPriority="high"
-            sizes="100vw"
-            quality={75}
-            className="object-cover object-center"
-          />
+          <picture className="hero2__picture">
+            <source media="(max-width: 767px)" srcSet={mobileSrcSet} sizes="100vw" />
+            <source media="(min-width: 768px)" srcSet={desktopSrcSet} sizes="100vw" />
+            <img
+              {...desktopImgProps}
+              alt={COMMON_HERO_ALT}
+              className="hero2__poster-img"
+            />
+          </picture>
         </div>
 
-        {/* Video — desktop only autoplay, preload none on mobile */}
-        {!isMobile && (
+        {/* Video — mounted strictly on desktop post-hydration */}
+        {shouldLoadVideo && (
           <video
             ref={videoRef}
             className="hero2__video"
@@ -52,62 +100,36 @@ export default function Hero() {
             muted
             loop
             playsInline
-            preload="metadata"
-            onCanPlay={() => setLoaded(true)}
+            preload="none"
+            onCanPlay={() => setVideoReady(true)}
             aria-hidden="true"
-            style={{ opacity: loaded ? 1 : 0 }}
+            style={{ opacity: videoReady ? 1 : 0 }}
           />
         )}
         {/* Dark gradient overlay */}
         <div className="hero2__overlay" />
       </div>
 
-      {/* ── Content ── */}
+      {/* ── Content (visible at opacity: 1 from first paint for fast LCP) ── */}
       <div className="hero2__inner">
-        <motion.div
-          className="hero2__content"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
-        >
+        <div className="hero2__content">
           {/* Eyebrow */}
-          <motion.p
-            className="hero2__eyebrow"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          >
-          </motion.p>
+          <p className="hero2__eyebrow" />
 
           {/* Headline */}
-          <motion.h1
-            className="hero2__headline"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          >
+          <h1 className="hero2__headline hero2__anim hero2__anim--1">
             Kerala&apos;s #1 Choice<br />
             for Solar<br />
             <em>Installation</em>
-          </motion.h1>
+          </h1>
 
           {/* Subtext */}
-          <motion.p
-            className="hero2__subtext"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          >
+          <p className="hero2__subtext hero2__anim hero2__anim--2">
             Cut your electricity bill by up to 90% with professional solar installation. Get up to ₹78,000 government subsidy — we handle all the paperwork.
-          </motion.p>
+          </p>
 
           {/* CTAs */}
-          <motion.div
-            className="hero2__ctas"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          >
+          <div className="hero2__ctas hero2__anim hero2__anim--3">
             <a href="https://wa.me/919539220888?text=Hi%20Echonix,%20I%20would%20like%20to%20get%20a%20free%20quote." target="_blank" rel="noopener noreferrer" className="hero2__btn hero2__btn--primary">
               Get Free Quote
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="hero2__btn-arrow">
@@ -117,15 +139,10 @@ export default function Hero() {
             <a href="#services" className="hero2__btn hero2__btn--outline">
               Explore Services
             </a>
-          </motion.div>
+          </div>
 
           {/* Social Follow (Option 2: Clean centered group beneath CTAs) */}
-          <motion.div
-            className="hero2__social"
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.85 }}
-          >
+          <div className="hero2__social hero2__anim hero2__anim--4">
             <div className="hero2__social-header">
               <span className="hero2__social-line" aria-hidden="true" />
               <span className="hero2__social-label">Follow our journey</span>
@@ -175,21 +192,15 @@ export default function Hero() {
                 </svg>
               </a>
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
 
       {/* ── Scroll hint (mobile only) ── */}
-      <motion.div
-        className="hero2__scroll-mobile"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.5 }}
-        aria-hidden="true"
-      >
+      <div className="hero2__scroll-mobile" aria-hidden="true">
         <span className="hero2__scroll-label">SCROLL</span>
         <div className="hero2__scroll-dot" />
-      </motion.div>
+      </div>
     </section>
   )
 }

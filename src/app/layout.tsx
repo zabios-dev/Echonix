@@ -98,15 +98,29 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
+          rel="preload"
+          as="style"
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-          rel="stylesheet"
         />
-        {/* Google tag (gtag.js) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){if(document.getElementById('echonix-gfonts'))return;var l=document.createElement('link');l.id='echonix-gfonts';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap';document.head.appendChild(l);})();",
+          }}
+        />
+        <noscript>
+          {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+          <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+            rel="stylesheet"
+          />
+        </noscript>
+        {/* Google tag (gtag.js) — lazyOnload so GA4 does not compete with LCP;
+            ConversionTracker queues early taps into dataLayer immediately. */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-10W2YPK7PW"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <Script id="google-analytics" strategy="afterInteractive">
           {`
